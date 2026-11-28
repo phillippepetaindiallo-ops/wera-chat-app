@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#075e54">
+  <meta name="description" content="Wera-Chat, connectons la Guinée et le monde.">
+
+  <title>Wera-Chat</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.json">
+
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+
+<body>
+
+  <!-- CONNEXION / INSCRIPTION -->
+  <section id="authScreen" class="auth-screen">
+
+    <div class="auth-card">
+
+      <div class="auth-logo">W</div>
+
+      <h1>Wera-Chat</h1>
+
+      <p class="subtitle">
+        Connectons la Guinée et le monde 🇬🇳
+      </p>
+
+      <div class="auth-tabs">
+        <button id="loginTab" class="auth-tab active" type="button">
+          Connexion
+        </button>
+
+        <button id="registerTab" class="auth-tab" type="button">
+          Créer un compte
+        </button>
+      </div>
+
+      <form id="authForm">
+
+        <div id="nameField" class="field hidden">
+          <label for="name">Ton nom</label>
+
+          <input
+            id="name"
+            type="text"
+            placeholder="Ton nom"
+            autocomplete="name"
+          >
+        </div>
+
+        <div class="field">
+          <label for="email">Adresse e-mail</label>
+
+          <input
+            id="email"
+            type="email"
+            placeholder="exemple@gmail.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">Mot de passe</label>
+
+          <input
+            id="password"
+            type="password"
+            minlength="6"
+            placeholder="6 caractères minimum"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        <button id="submitBtn" class="main-btn" type="submit">
+          Se connecter
+        </button>
+
+      </form>
+
+      <p id="authMessage" class="auth-message"></p>
+
+    </div>
+  </section>
+
+
+  <!-- APPLICATION -->
+  <section id="appScreen" class="hidden">
+
+    <!-- BARRE DU HAUT -->
+    <header class="topbar">
+
+      <div class="brand">
+        <span class="logo">W</span>
+        <span>Wera-Chat</span>
+      </div>
+
+      <button id="logoutBtn" class="logout-btn" type="button">
+        Quitter
+      </button>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+    <nav class="tabs">
+
+      <button class="tab active" data-page="chats" type="button">
+        DISCUSSIONS
+      </button>
+
+      <button class="tab" data-page="groups" type="button">
+        GROUPES
+      </button>
+
+      <button class="tab" data-page="status" type="button">
+        STATUTS
+      </button>
+
+      <button class="tab" data-page="calls" type="button">
+        APPELS
+      </button>
+
+      <button class="tab" data-page="profile" type="button">
+        PROFIL
+      </button>
+
+    </nav>
+
+
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+
+
+      <!-- DISCUSSIONS -->
+      <section id="chats" class="page active">
+
+        <div id="chatHome">
+
+          <h2 id="welcomeTitle">Discussions</h2>
+
+          <div class="search-area">
+
+            <input
+              id="userSearch"
+              type="search"
+              placeholder="Nom, e-mail ou téléphone"
+            >
+
+            <button id="searchBtn" class="main-btn" type="button">
+              Rechercher
+            </button>
+
+          </div>
+
+          <p id="searchMessage" class="info-message"></p>
+
+          <div id="searchResults"></div>
+
+          <h3>Mes conversations</h3>
+
+          <div id="chatList">
+            <p class="empty">
+              Aucune conversation pour le moment.
+            </p>
+          </div>
+
+        </div>
+
+
+        <!-- CONVERSATION PRIVÉE -->
+        <div id="conversation" class="hidden">
+
+          <div class="conversation-header">
+
+            <button id="backBtn" class="back-btn" type="button">
+              ← Retour
+            </button>
+
+            <strong id="conversationName">
+              Conversation
+            </strong>
+
+          </div>
+
+          <div id="messages" class="messages"></div>
+
+
+          <!-- TEXTE ET PHOTO -->
+          <form id="messageForm" class="message-form">
+
+            <label
+              for="photoInput"
+              class="photo-select-btn"
+              title="Choisir une photo"
+            >
+              📷
+            </label>
+
+            <input
+              id="photoInput"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              hidden
+            >
+
+            <input
+              id="messageInput"
+              type="text"
+              placeholder="Écrire un message..."
+              maxlength="5000"
+              required
+            >
+
+            <button class="main-btn" type="submit">
+              Envoyer
+            </button>
+
+          </form>
+
+          <p id="photoNotice" class="info-message"></p>
+          <p id="messageNotice" class="info-message"></p>
+
+
+          <!-- MESSAGES VOCAUX -->
+          <div class="voice-panel">
+
+            <h3>🎤 Message vocal</h3>
+
+            <div class="voice-controls">
+
+              <button
+                id="startRecordingBtn"
+                class="voice-btn"
+                type="button"
+              >
+                🎙️ Enregistrer
+              </button>
+
+              <button
+                id="stopRecordingBtn"
+                class="voice-btn"
+                type="button"
+                disabled
+              >
+                ⏹️ Arrêter
+              </button>
+
+            </div>
+
+            <p id="voiceTimer" class="info-message">
+              Durée : 00:00
+            </p>
+
+            <audio
+              id="voicePreview"
+              controls
+              class="voice-preview hidden"
+            ></audio>
+
+            <button
+              id="sendVoiceBtn"
+              class="main-btn"
+              type="button"
+              disabled
+            >
+              📤 Envoyer le vocal
+            </button>
+
+            <button
+              id="cancelVoiceBtn"
+              class="voice-cancel-btn"
+              type="button"
+              disabled
+            >
+              Annuler
+            </button>
+
+            <p id="voiceNotice" class="info-message"></p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- GROUPES -->
+      <section id="groups" class="page">
+
+        <h2>Mes groupes 👥</h2>
+
+        <div class="group-create-card">
+
+          <h3>Créer un groupe</h3>
+
+          <div class="field">
+            <label for="groupNameInput">Nom du groupe</label>
+
+            <input
+              id="groupNameInput"
+              type="text"
+              maxlength="50"
+              placeholder="Exemple : Famille"
+            >
+          </div>
+
+          <div class="field">
+            <label for="groupMemberSearch">
+              Rechercher les membres
+            </label>
+
+            <input
+              id="groupMemberSearch"
+              type="search"
+              placeholder="Nom ou e-mail"
+            >
+          </div>
+
+          <div id="groupMemberResults"></div>
+
+          <p id="selectedMembersInfo" class="info-message">
+            Aucun membre sélectionné.
+          </p>
+
+          <button
+            id="createGroupBtn"
+            class="main-btn"
+            type="button"
+          >
+            Créer le groupe
+          </button>
+
+          <p id="groupMessage" class="info-message"></p>
+
+        </div>
+
+
+        <h3>Groupes auxquels je participe</h3>
+
+        <div id="groupList">
+          <p class="empty">
+            Aucun groupe pour le moment.
+          </p>
+        </div>
+
+
+        <!-- CONVERSATION DE GROUPE -->
+        <div id="groupConversation" class="hidden">
+
+          <div class="conversation-header">
+
+            <button id="groupBackBtn" class="back-btn" type="button">
+              ← Retour aux groupes
+            </button>
+
+            <strong id="groupConversationName">
+              Mon groupe
+            </strong>
+
+          </div>
+
+          <div id="groupMessages" class="messages"></div>
+
+          <form id="groupMessageForm" class="message-form">
+
+            <input
+              id="groupMessageInput"
+              type="text"
+              placeholder="Écrire au groupe..."
+              maxlength="5000"
+              required
+            >
+
+            <button class="main-btn" type="submit">
+              Envoyer
+            </button>
+
+          </form>
+
+          <p id="groupChatNotice" class="info-message"></p>
+
+        </div>
+
+      </section>
+
+
+      <!-- STATUTS -->
+      <section id="status" class="page">
+
+        <h2>Statuts Wera-Chat</h2>
+
+        <div class="status-create-card">
+
+          <h3>Partager une actualité</h3>
+
+          <textarea
+            id="statusInput"
+            rows="4"
+            maxlength="500"
+            placeholder="Quoi de neuf aujourd'hui ?"
+          ></textarea>
+
+          <button
+            id="publishStatusBtn"
+            class="main-btn"
+            type="button"
+          >
+            Publier mon statut
+          </button>
+
+          <p id="statusMessage" class="info-message"></p>
+
+        </div>
+
+        <h3>Actualités de mes contacts</h3>
+
+        <div id="statusList">
+          <p class="empty">
+            Chargement des statuts...
+          </p>
+        </div>
+
+      </section>
+
+
+      <!-- APPELS -->
+      <section id="calls" class="page">
+
+        <h2>Appels</h2>
+
+        <p class="empty">
+          Les appels audio et vidéo seront ajoutés dans une prochaine étape.
+        </p>
+
+      </section>
+
+
+      <!-- PROFIL -->
+      <section id="profile" class="page">
+
+        <h2>Mon profil</h2>
+
+        <div class="profile-card">
+
+          <div class="profile-avatar" id="profileAvatar">
+            W
+          </div>
+
+          <h3 id="profileDisplayName">
+            Mon compte
+          </h3>
+
+          <p id="profileDisplayEmail"></p>
+
+          <div class="field">
+            <label for="profileName">Mon nom</label>
+
+            <input
+              id="profileName"
+              type="text"
+              placeholder="Ton nom"
+            >
+          </div>
+
+          <div class="field">
+            <label for="profilePhone">
+              Mon numéro de téléphone
+            </label>
+
+            <input
+              id="profilePhone"
+              type="tel"
+              placeholder="Exemple : 620000000"
+            >
+          </div>
+
+          <div class="field">
+            <label for="profileBio">Ma biographie</label>
+
+            <textarea
+              id="profileBio"
+              placeholder="Parle un peu de toi..."
+              rows="4"
+            ></textarea>
+          </div>
+
+          <button
+            id="saveProfileBtn"
+            class="main-btn"
+            type="button"
+          >
+            Enregistrer mon profil
+          </button>
+
+          <p id="profileMessage" class="info-message"></p>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- PIED DE PAGE -->
+    <footer>
+      Wera-Chat 🇬🇳 · Connecter les Guinéens
+    </footer>
+
+  </section>
+
+
+  <!-- JAVASCRIPT PRINCIPAL -->
+  <script type="module" src="./app.js"></script>
+
+  <!-- PROFIL -->
+  <script type="module" src="./profile.js"></script>
+
+  <!-- STATUTS -->
+  <script type="module" src="./status.js"></script>
+
+  <!-- GROUPES -->
+  <script type="module" src="./groups.js"></script>
+
+
+  <!-- INSTALLATION PWA -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch(error => {
+            console.error("Service Worker :", error);
+          });
+      });
+    }
+  </script>
+
+</body>
+</html>
