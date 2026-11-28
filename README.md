@@ -1,1 +1,1 @@
-# wera-chat.
+https://github.com/TON-PSEUDO/wera-chat
